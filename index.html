@@ -182,6 +182,33 @@ displayJobs(results);
 }
 displayJobs(sampleJobs);
 </script>
+  <section id="post-job" class="panel">
+  <h2>Post a Job</h2>
+  <p>Advertise your vacancy across Kenya.</p>
+
+  <form onsubmit="postKaziLinkJob(event)">
+    <input id="jobTitle" type="text" placeholder="Job Title" required>
+
+    <input id="companyName" type="text" placeholder="Company Name" required>
+
+    <textarea id="jobDescription" placeholder="Job Description" required></textarea>
+
+    <input id="jobLocation" type="text" placeholder="Job Location" required>
+
+    <input id="jobSalary" type="text" placeholder="Salary (e.g. KSh 20,000)" >
+
+    <select id="jobType" required>
+      <option value="full_time">Full Time</option>
+      <option value="part_time">Part Time</option>
+      <option value="contract">Contract</option>
+      <option value="casual">Casual</option>
+    </select>
+
+    <input id="jobPhone" type="tel" placeholder="Contact Phone" required>
+
+    <button type="submit">Publish Job</button>
+  </form>
+  </section>
 </body>
   
 <script type="module">
