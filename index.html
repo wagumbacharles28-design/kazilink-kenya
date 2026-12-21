@@ -363,6 +363,43 @@ window.supabase = supabase;
 
   message.textContent = 'Login successful! You can now post jobs.';
 };
+  window.loadKaziLinkJobs = async function() {
+  const jobsList = document.getElementById('jobsList');
+  jobsList.textContent = 'Loading jobs...';
+
+  const { data, error } = await supabase
+    .from('jobs')
+    .select('job_title, company_name, job_description, location, salary, job_type')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    jobsList.textContent = 'Unable to load jobs: ' + error.message;
+    return;
+  }
+
+  jobsList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    jobsList.textContent = 'No jobs available yet. Check again later.';
+    return;
+  }
+
+  data.forEach(function(job) {
+    const card = document.createElement('div');
+    const title = document.createElement('h3');
+    const details = document.createElement('p');
+
+    title.textContent = job.job_title;
+    details.textContent =
+      'Recruiter: ' + job.company_name +
+      ' | Location: ' + job.location +
+      ' | Salary: ' + (job.salary || 'Not specified') +
+      ' | Type: ' + job.job_type;
+
+    card.append(title, details);
+    jobsList.appendChild(card);
+  });
+};
 </script>
 
 </html>
