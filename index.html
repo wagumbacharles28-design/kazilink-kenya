@@ -199,7 +199,51 @@ const supabase = createClient(
 
 window.supabase = supabase;
 
-console.log('KaziLink Kenya database connected!');
+
+ console.log('KaziLink Kenya database connected!');
+  window.registerKaziLink = async function(event, userType) {
+  event.preventDefault();
+
+  const isEmployer = userType === 'employer';
+
+  const name = document.getElementById(
+    isEmployer ? 'employerName' : 'seekerName'
+  ).value.trim();
+
+  const email = document.getElementById(
+    isEmployer ? 'employerEmail' : 'seekerEmail'
+  ).value.trim();
+
+  const phone = document.getElementById(
+    isEmployer ? 'employerPhone' : 'seekerPhone'
+  ).value.trim();
+
+  const password = document.getElementById(
+    isEmployer ? 'employerPassword' : 'seekerPassword'
+  ).value;
+
+  const message = document.getElementById('registrationMessage');
+  message.textContent = 'Creating your account...';
+
+  const { data, error } = await supabase.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name,
+        phone: phone,
+        user_type: userType
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = 'Registration successful! Please check your email to confirm your account.';
+};
 </script>
 
 </html>
