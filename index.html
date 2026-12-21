@@ -141,6 +141,7 @@ const term=document.getElementById("search").value.toLowerCase();
 const county=document.getElementById("county").value;
 const results=sampleJobs.filter(job=>
 (job.title.toLowerCase().includes(term)||
+ 
 job.company.toLowerCase().includes(term))&&
 (!county||job.county===county)
 );
@@ -149,4 +150,23 @@ displayJobs(results);
 displayJobs(sampleJobs);
 </script>
 </body>
+  
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://urtwoqvprxmywofgtfrr.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_CPuyyK9Ly-khktVedCRLkA_Pa3zWK3W';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+window.supabase = supabase;
+
+console.log('KaziLink Kenya database connected!');
+</script>
+
 </html>
