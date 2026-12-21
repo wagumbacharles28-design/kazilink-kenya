@@ -244,6 +244,48 @@ window.supabase = supabase;
 
   message.textContent = 'Registration successful! Please check your email to confirm your account.';
 };
+  window.postKaziLinkJob = async function(event) {
+  event.preventDefault();
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    alert('Please log in first.');
+    return;
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from('users')
+    .select('id, user_type')
+    .eq('auth_user_id', user.id)
+    .single();
+
+  if (profileError || !profile || profile.user_type !== 'employer') {
+    alert('Only registered employers can post jobs.');
+    return;
+  }
+
+  const job = {
+    employer_id: profile.id,
+    job_title: document.getElementById('jobTitle').value.trim(),
+    company_name: document.getElementById('companyName').value.trim(),
+    job_description: document.getElementById('jobDescription').value.trim(),
+    location: document.getElementById('jobLocation').value.trim(),
+    salary: document.getElementById('jobSalary').value.trim(),
+    job_type: document.getElementById('jobType').value,
+    contact_phone: document.getElementById('jobPhone').value.trim()
+  };
+
+  const { error } = await supabase.from('jobs').insert(job);
+
+  if (error) {
+    alert('Job posting failed: ' + error.message);
+    return;
+  }
+
+  alert('Your job has been posted successfully!');
+  event.target.reset();
+};
 </script>
 
 </html>
