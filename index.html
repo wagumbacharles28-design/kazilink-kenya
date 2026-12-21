@@ -83,17 +83,50 @@ a{color:inherit}
 <div class="jobs" id="jobList"></div>
 </section>
 
+
 <section id="employers">
-<div class="panel">
-<h2>Are You an Employer?</h2>
-<p>Find talented people and connect with potential workers.</p>
-<button onclick="alert('Employer registration will be activated in the next development step.')">Register as Employer</button>
-</div>
-<div class="panel">
-<h2>Looking for Work?</h2>
-<p>Get ready to discover opportunities across Kenya.</p>
-<button onclick="alert('Job seeker registration will be activated in the next development step.')">Join as Job Seeker</button>
-</div>
+  <div class="panel">
+    <h2>Register as Employer</h2>
+    <p>Create an account to advertise jobs across Kenya.</p>
+
+    <form onsubmit="registerKaziLink(event, 'employer')">
+      <input type="text" id="employerName"
+        placeholder="Company or Full Name" required>
+
+      <input type="email" id="employerEmail"
+        placeholder="Email Address" required>
+
+      <input type="tel" id="employerPhone"
+        placeholder="Phone Number" required>
+
+      <input type="password" id="employerPassword"
+        placeholder="Create Password" minlength="8" required>
+
+      <button type="submit">Register as Employer</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Join as Job Seeker</h2>
+    <p>Create an account and discover job opportunities.</p>
+
+    <form onsubmit="registerKaziLink(event, 'job_seeker')">
+      <input type="text" id="seekerName"
+        placeholder="Full Name" required>
+
+      <input type="email" id="seekerEmail"
+        placeholder="Email Address" required>
+
+      <input type="tel" id="seekerPhone"
+        placeholder="Phone Number" required>
+
+      <input type="password" id="seekerPassword"
+        placeholder="Create Password" minlength="8" required>
+
+      <button type="submit">Join as Job Seeker</button>
+    </form>
+  </div>
+  <p id="registrationMessage"></p>
 </section>
 
 <section id="about">
