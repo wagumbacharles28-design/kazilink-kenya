@@ -36,6 +36,25 @@ a{color:inherit}
 @media(max-width:550px){.hero h1{font-size:27px}.search{flex-direction:column}nav a{margin-left:5px}}
 </style>
 </head>
+  <section id="login" class="panel">
+  <h2>Employer Login</h2>
+  <form onsubmit="loginKaziLink(event)">
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Email Address"
+      required
+    >
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Password"
+      required
+    >
+    <button type="submit">Login</button>
+  </form>
+  <p id="loginMessage"></p>
+  </section>
 <body>
 
 <header>
