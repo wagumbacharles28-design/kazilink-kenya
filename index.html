@@ -339,7 +339,7 @@ window.supabase = supabase;
     return;
   }
 
-  alert('Your job has been posted successfully!');
+ sfully!');
   event.target.reset();
 };
   window.loginKaziLink = async function(event) {
@@ -369,18 +369,18 @@ window.supabase = supabase;
 
   const { data, error } = await supabase
     .from('jobs')
-    .select('job_title, company_name, job_description, location, salary, job_type')
+    .select('id, job_title, company_name, job_description, location, salary, job_type')
     .order('created_at', { ascending: false });
 
   if (error) {
-    jobsList.textContent = 'Unable to load jobs: ' + error.message;
+    jobsList.textContent = error.message;
     return;
   }
 
   jobsList.replaceChildren();
 
   if (!data || data.length === 0) {
-    jobsList.textContent = 'No jobs available yet. Check again later.';
+    jobsList.textContent = 'No jobs available yet.';
     return;
   }
 
@@ -388,18 +388,25 @@ window.supabase = supabase;
     const card = document.createElement('div');
     const title = document.createElement('h3');
     const details = document.createElement('p');
+    const description = document.createElement('p');
+    const applyButton = document.createElement('button');
 
     title.textContent = job.job_title;
     details.textContent =
       'Recruiter: ' + job.company_name +
       ' | Location: ' + job.location +
-      ' | Salary: ' + (job.salary || 'Not specified') +
-      ' | Type: ' + job.job_type;
+      ' | Salary: ' + (job.salary || 'Not specified');
 
-    card.append(title, details);
+    description.textContent = job.job_description;
+    applyButton.textContent = 'Apply Now';
+
+    applyButton.onclick = function() {
+      applyKaziLinkJob(job.id);
+    };
+
+    card.append(title, details, description, applyButton);
     jobsList.appendChild(card);
   });
-};
-</script>
+};</script>
 
 </html>
