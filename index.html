@@ -407,6 +407,47 @@ window.supabase = supabase;
     card.append(title, details, description, applyButton);
     jobsList.appendChild(card);
   });
+};
+window.applyKaziLinkJob = async function(jobId) {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    alert('Please log in as a job seeker first.');
+    return;
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from('users')
+    .select('id, user_type')
+    .eq('auth_user_id', user.id)
+    .single();
+
+  if (profileError || !profile || profile.user_type !== 'job_seeker') {
+    alert('Only registered job seekers can apply.');
+    return;
+  }
+
+  const coverLetter = prompt('Write a short application message:');
+
+  if (coverLetter === null || !coverLetter.trim()) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from('applications')
+    .insert({
+      job_id: jobId,
+      applicant_id: profile.id,
+      cover_letter: coverLetter.trim()
+    });
+
+  if (error) {
+    alert('Application failed: ' + error.message);
+    return;
+  }
+
+  alert('Your application was submitted successfully!');
 };</script>
 
 </html>
